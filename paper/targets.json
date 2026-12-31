@@ -1,0 +1,7 @@
+{
+ "_source": "Numbers from the submitted version: the deck (slides 3, 6 and 8) and the saved grid and strategy tables.",
+ "submitted": {"n_tickers_sampled": 150, "base_rate": 0.528, "train_auc_cv": 0.6782, "test_auc": 0.6336,
+               "best": {"n_estimators": 100, "max_depth": 3, "learning_rate": 0.05, "subsample": 1.0},
+               "cv_best_test_auc": 0.602, "cv_best_cv_auc": 0.6876,
+               "threshold": 0.70, "flagged": 364, "precision_at_threshold": 0.626, "split_comment": "~80% / ~20%"}
+}

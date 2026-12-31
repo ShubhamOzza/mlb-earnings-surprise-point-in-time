@@ -1,0 +1,58 @@
+# Pre-registered settings and claims. Committed before price data is downloaded and before any model is fitted.
+project:
+  course: Machine Learning for Business, UT Dallas MS FinTech, Spring 2026 (earnings surprise assignment)
+  status: rebuilt after submission
+  submitted: >
+    A notebook that pulled earnings history and company ratios from yfinance, an XGBoost grid with SHAP and a
+    threshold table, and an 8-slide deck. Test AUC 0.6336; threshold 0.70 flagged 364 reports at 62.6% precision.
+
+data:
+  earnings: data/earnings_surprise_dataset.csv     # the submitted version's saved yfinance pull (127 tickers)
+  sha256: ad64c382f8844e86b9c15c96f8db3a3f46a6f13438c7cf9b961823105bc12847
+  timestamps: UTC                                   # converted to New York time to place each report before the open or after the close
+  prices: yfinance daily adjusted closes for every ticker and SPY, 2019-06-01 to 2026-06-30, cached in data/prices.csv
+  target: Y_beat_estimate                           # actual EPS beats the consensus estimate by more than 5%
+  min_year: 2020                                    # 2014-2019 hold 35 rows; they are kept only to build lags
+
+features:
+  point_in_time:                                    # everything here is known before the announcement
+    surprise_lags: [1, 2, 3, 4]                     # surprise % in each of the last four quarters
+    beat_count_4: true                              # how many of the last four quarters were beats over 5%
+    surprise_mean_4: true
+    estimated_eps: true
+    estimate_vs_last_actual: true                   # (estimate - last quarter's actual) / |last actual|
+    estimate_vs_year_ago_actual: true               # (estimate - actual four quarters ago) / |that actual|
+    returns: [21, 63]                               # stock return over the 21 and 63 trading days before the report
+    volatility: 63                                  # daily return standard deviation, 63 days before
+    excess_return_63: true                          # 63-day return minus SPY's
+    sector: one-hot
+  submitted: [pe_ratio, forward_pe, gross_margin, roe, debt_to_equity, revenue_growth, earnings_growth, beta,
+              profit_margin, current_ratio, prev_surprise_pct, prev_actual_eps, estimated_eps, sector_encoded]
+
+split:
+  test_start: 2023-01-01                            # the submitted cut-off, kept so the two versions compare
+  cv: expanding window by calendar quarter inside train, the last 4 train quarters as validation folds
+
+models:
+  baseline: last quarter's surprise % used as the score
+  logistic: {C: 1.0, max_iter: 2000}                # standardised point-in-time features, missing filled with train medians
+  xgb_grid:                                         # the submitted grid
+    n_estimators: [100, 200]
+    max_depth: [3, 5]
+    learning_rate: [0.05, 0.1]
+    subsample: [0.8, 1.0]
+  seed: 42
+  choice: highest mean validation AUC over the expanding-window folds; the test period is scored once
+
+strategy:
+  rule: in each calendar quarter of the test period, take the 20 highest-scoring reports (the deck's top 20)
+  window: close before the report reaches the market to the first close after it
+  measure: precision (share that beat by more than 5%) and the mean stock return over the window; option payoffs are not modelled (no option data)
+
+claims:
+  c1: {text: "The submitted ratio features take one value per ticker across all quarters (a snapshot, not point in time)", blind: false}
+  c2: {text: "XGBoost on point-in-time features reaches a test AUC of at least 0.60", blind: true}
+  c3: {text: "XGBoost beats the last-quarter-surprise baseline in test AUC", blind: true}
+  c4: {text: "With the grid chosen on training folds instead of test AUC, the submitted feature set scores below its reported 0.6336", blind: false}
+  c5: {text: "The quarterly top 20 beat by more than 5% at a rate at least 5 points above the test base rate", blind: true}
+  c6: {text: "The quarterly top 20 have a higher mean announcement-window return than the other reports", blind: true}

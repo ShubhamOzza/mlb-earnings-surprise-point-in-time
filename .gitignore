@@ -1,0 +1,7 @@
+_archive_old_version/
+LinkedIn_*
+data/
+reports/*.pkl
+reports/*.log
+__pycache__/
+.pytest_cache/

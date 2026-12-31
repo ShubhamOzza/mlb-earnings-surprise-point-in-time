@@ -1,0 +1,477 @@
+{
+ "data": {
+  "prices_sha256": "46b07785164bff257c551505b797e42e87c28c2bd6ac1c21c2d59d9031d14a0c",
+  "n_tickers": 127,
+  "n_reports": 2988,
+  "price_tickers_missing": [
+   "PSKY"
+  ],
+  "timing": {
+   "before_open": 1725,
+   "after_close": 1219,
+   "during": 44
+  }
+ },
+ "ratios": {
+  "max_distinct_per_ticker": 1,
+  "share_tickers_constant": 1.0
+ },
+ "submitted_rerun": {
+  "n_train": 1265,
+  "n_test": 1723,
+  "train_share": 0.42336010709504684,
+  "by_test": {
+   "n_estimators": 100.0,
+   "max_depth": 3.0,
+   "learning_rate": 0.05,
+   "subsample": 1.0,
+   "cv_auc": 0.6782486691393597,
+   "test_auc": 0.6336432487348049
+  },
+  "by_cv": {
+   "n_estimators": 200.0,
+   "max_depth": 3.0,
+   "learning_rate": 0.05,
+   "subsample": 0.8,
+   "cv_auc": 0.6875965780788607,
+   "test_auc": 0.6020430909400407
+  }
+ },
+ "by_year": {
+  "2020": 0.6870229007633588,
+  "2021": 0.6864754098360656,
+  "2022": 0.47959183673469385,
+  "2023": 0.45841784989858014,
+  "2024": 0.5100806451612904,
+  "2025": 0.46292585170340683,
+  "2026": 0.4553191489361702
+ },
+ "split": {
+  "train": {
+   "n": 1240,
+   "base_rate": 0.6048387096774194,
+   "first": "2020Q1",
+   "last": "2022Q4"
+  },
+  "test": {
+   "n": 1723,
+   "base_rate": 0.4741729541497388,
+   "first": "2023Q1",
+   "last": "2026Q2"
+  },
+  "folds": [
+   {
+    "valid_quarter": "2022Q1",
+    "n_fit": 750,
+    "n_valid": 123
+   },
+   {
+    "valid_quarter": "2022Q2",
+    "n_fit": 873,
+    "n_valid": 121
+   },
+   {
+    "valid_quarter": "2022Q3",
+    "n_fit": 994,
+    "n_valid": 122
+   },
+   {
+    "valid_quarter": "2022Q4",
+    "n_fit": 1116,
+    "n_valid": 124
+   }
+  ]
+ },
+ "baseline": {
+  "cv_auc": 0.6420186607528418,
+  "test_auc": 0.6205961345686719
+ },
+ "logistic": {
+  "cv_auc": 0.6413497067938162,
+  "test_auc": 0.6036825082882781,
+  "coef": {
+   "surprise_lag1": 0.15976310730754106,
+   "surprise_lag2": 0.15607249567240444,
+   "surprise_lag3": 0.09412918547815873,
+   "surprise_lag4": -0.040475426949875715,
+   "surprise_mean_4": -0.19285604799483266,
+   "beat_count_4": 0.40817463223417155,
+   "estimated_eps": -0.08246007411307321,
+   "estimate_vs_last_actual": 0.05139213614458712,
+   "estimate_vs_year_ago_actual": -0.057095553333660204,
+   "return_21": 0.1098651637553276,
+   "return_63": 1.0332420797770208,
+   "volatility_63": -0.1726318641770958,
+   "excess_return_63": -0.8059342537200145,
+   "sector_Communication Services": 0.05741896647138494,
+   "sector_Consumer Discretionary": 0.04581589527432866,
+   "sector_Consumer Staples": -0.12750961882904063,
+   "sector_Energy": 0.04794303243253679,
+   "sector_Financials": -0.04474163379791832,
+   "sector_Health Care": 0.07255240249530819,
+   "sector_Industrials": -0.0041245431275209535,
+   "sector_Information Technology": 0.14532066501373778,
+   "sector_Materials": -0.12507782354111915,
+   "sector_Real Estate": -0.07837040072851051
+  }
+ },
+ "xgb": {
+  "params": {
+   "n_estimators": 100,
+   "max_depth": 3,
+   "learning_rate": 0.1,
+   "subsample": 0.8
+  },
+  "cv_auc": 0.657312602919129,
+  "test_auc": 0.6646455967425109,
+  "grid_best_test": 0.6766760965250027,
+  "grid_worst_test": 0.6318356340566494,
+  "train_auc": 0.9220625850340136
+ },
+ "submitted_features_honest": {
+  "cv_auc": 0.6662590454106578,
+  "test_auc": 0.6224557620757577
+ },
+ "shap_top": {
+  "surprise_lag1": 0.4494868814945221,
+  "return_63": 0.29490917921066284,
+  "surprise_lag4": 0.2072821855545044,
+  "estimated_eps": 0.17913562059402466,
+  "estimate_vs_last_actual": 0.14678844809532166,
+  "estimate_vs_year_ago_actual": 0.14517642557621002,
+  "surprise_lag3": 0.131921648979187,
+  "surprise_lag2": 0.12793727219104767,
+  "excess_return_63": 0.11991053074598312,
+  "return_21": 0.11049503833055496
+ },
+ "strategy": {
+  "n_quarters": 14,
+  "n_top": 280,
+  "top_hit": 0.7071428571428572,
+  "rest_hit": 0.42896742896742895,
+  "top_ret": 0.0019135325547044143,
+  "rest_ret": 0.0019977233525081853,
+  "all_ret": 0.0019840668219342017,
+  "top_excess": 0.001407953916260395,
+  "quarters_top_hit_higher": 14,
+  "quarters_top_ret_higher": 7,
+  "t_hit": 9.63617865203676,
+  "t_ret": -0.009525738783792086,
+  "by_quarter": {
+   "2023Q1": {
+    "top_hit": 0.45,
+    "rest_hit": 0.33980582524271846,
+    "top_ret": 0.003027794407235429,
+    "rest_ret": -0.003566201455715055
+   },
+   "2023Q2": {
+    "top_hit": 0.7,
+    "rest_hit": 0.47058823529411764,
+    "top_ret": 0.0019976617356732063,
+    "rest_ret": -0.002884325197744626
+   },
+   "2023Q3": {
+    "top_hit": 0.65,
+    "rest_hit": 0.4230769230769231,
+    "top_ret": -0.0220819978376366,
+    "rest_ret": 0.004983650992618489
+   },
+   "2023Q4": {
+    "top_hit": 0.85,
+    "rest_hit": 0.4423076923076923,
+    "top_ret": 0.01985621972331846,
+    "rest_ret": -0.0017988988037095388
+   },
+   "2024Q1": {
+    "top_hit": 0.7,
+    "rest_hit": 0.38461538461538464,
+    "top_ret": -0.007967759798490726,
+    "rest_ret": 0.0002992755871670025
+   },
+   "2024Q2": {
+    "top_hit": 0.7,
+    "rest_hit": 0.5728155339805825,
+    "top_ret": 0.006180983840704923,
+    "rest_ret": 0.012759547874719607
+   },
+   "2024Q3": {
+    "top_hit": 0.75,
+    "rest_hit": 0.49056603773584906,
+    "top_ret": 0.0007968827725469474,
+    "rest_ret": 0.008877424519116611
+   },
+   "2024Q4": {
+    "top_hit": 0.8,
+    "rest_hit": 0.4174757281553398,
+    "top_ret": -0.014991767194124312,
+    "rest_ret": 0.0031985865219456085
+   },
+   "2025Q1": {
+    "top_hit": 0.75,
+    "rest_hit": 0.40384615384615385,
+    "top_ret": 0.0037472527613335526,
+    "rest_ret": -0.0077060210897865284
+   },
+   "2025Q2": {
+    "top_hit": 0.85,
+    "rest_hit": 0.4368932038834951,
+    "top_ret": -0.010921756980955672,
+    "rest_ret": 0.005787283006555209
+   },
+   "2025Q3": {
+    "top_hit": 0.65,
+    "rest_hit": 0.3490566037735849,
+    "top_ret": 0.02442605740987318,
+    "rest_ret": -0.00762209824188204
+   },
+   "2025Q4": {
+    "top_hit": 0.8,
+    "rest_hit": 0.4339622641509434,
+    "top_ret": 0.021947790046690258,
+    "rest_ret": 0.004425849571933585
+   },
+   "2026Q1": {
+    "top_hit": 0.5,
+    "rest_hit": 0.4056603773584906,
+    "top_ret": 0.001514295144072548,
+    "rest_ret": 0.011558839003121005
+   },
+   "2026Q2": {
+    "top_hit": 0.75,
+    "rest_hit": 0.43820224719101125,
+    "top_ret": -0.0007621621349109875,
+    "rest_ret": -0.0009484902454957224
+   }
+  }
+ },
+ "deciles": {
+  "1": {
+   "hit": 0.2658959537572254,
+   "ret": -0.005727567949791775
+  },
+  "2": {
+   "hit": 0.313953488372093,
+   "ret": -0.0017740035171319756
+  },
+  "3": {
+   "hit": 0.36627906976744184,
+   "ret": 0.0007060936243050605
+  },
+  "4": {
+   "hit": 0.36627906976744184,
+   "ret": 0.008803258889511383
+  },
+  "5": {
+   "hit": 0.4508670520231214,
+   "ret": 0.004976815866038413
+  },
+  "6": {
+   "hit": 0.4476744186046512,
+   "ret": 0.0001604891206280845
+  },
+  "7": {
+   "hit": 0.5697674418604651,
+   "ret": 0.000839573212154367
+  },
+  "8": {
+   "hit": 0.5872093023255814,
+   "ret": 0.007903478331983927
+  },
+  "9": {
+   "hit": 0.6802325581395349,
+   "ret": 0.007085130345446955
+  },
+  "10": {
+   "hit": 0.6936416184971098,
+   "ret": -0.0030774031710821227
+  }
+ },
+ "claims": {
+  "c1": {
+   "text": "The submitted ratio features take one value per ticker across all quarters (a snapshot, not point in time)",
+   "blind": false,
+   "holds": true
+  },
+  "c2": {
+   "text": "XGBoost on point-in-time features reaches a test AUC of at least 0.60",
+   "blind": true,
+   "holds": true
+  },
+  "c3": {
+   "text": "XGBoost beats the last-quarter-surprise baseline in test AUC",
+   "blind": true,
+   "holds": true
+  },
+  "c4": {
+   "text": "With the grid chosen on training folds instead of test AUC, the submitted feature set scores below its reported 0.6336",
+   "blind": false,
+   "holds": true
+  },
+  "c5": {
+   "text": "The quarterly top 20 beat by more than 5% at a rate at least 5 points above the test base rate",
+   "blind": true,
+   "holds": true
+  },
+  "c6": {
+   "text": "The quarterly top 20 have a higher mean announcement-window return than the other reports",
+   "blind": true,
+   "holds": false
+  }
+ },
+ "tables": {
+  "models": {
+   "columns": [
+    "Model",
+    "Features",
+    "Validation AUC",
+    "Test AUC"
+   ],
+   "rows": [
+    {
+     "Model": "Last quarter's surprise as the score",
+     "Features": "1",
+     "Validation AUC": "0.6420",
+     "Test AUC": "0.6206"
+    },
+    {
+     "Model": "Logistic regression",
+     "Features": "point in time",
+     "Validation AUC": "0.6413",
+     "Test AUC": "0.6037"
+    },
+    {
+     "Model": "XGBoost, chosen on validation",
+     "Features": "point in time",
+     "Validation AUC": "0.6573",
+     "Test AUC": "0.6646"
+    },
+    {
+     "Model": "XGBoost, chosen on validation",
+     "Features": "submitted (with ratio snapshot)",
+     "Validation AUC": "0.6663",
+     "Test AUC": "0.6225"
+    }
+   ]
+  },
+  "submitted": {
+   "columns": [
+    "",
+    "Submitted (reported)",
+    "Submitted code re-run here"
+   ],
+   "rows": [
+    {
+     "": "Model picked by",
+     "Submitted (reported)": "test AUC",
+     "Submitted code re-run here": "its own 5-fold CV"
+    },
+    {
+     "": "Trees / depth / learning rate / subsample",
+     "Submitted (reported)": "100 / 3 / 0.05 / 1.0",
+     "Submitted code re-run here": "200 / 3 / 0.05 / 0.8"
+    },
+    {
+     "": "Test AUC",
+     "Submitted (reported)": "0.6336",
+     "Submitted code re-run here": "0.6020"
+    },
+    {
+     "": "Best test AUC in the grid (re-run)",
+     "Submitted (reported)": "",
+     "Submitted code re-run here": "0.6336"
+    },
+    {
+     "": "Train share of rows",
+     "Submitted (reported)": "~80% / ~20%",
+     "Submitted code re-run here": "42%"
+    }
+   ]
+  },
+  "strategy": {
+   "columns": [
+    "Group (test quarters)",
+    "Reports",
+    "Beat by more than 5%",
+    "Mean window return",
+    "Mean return minus SPY"
+   ],
+   "rows": [
+    {
+     "Group (test quarters)": "Quarterly top 20 by score",
+     "Reports": "280",
+     "Beat by more than 5%": "70.7%",
+     "Mean window return": "+0.19%",
+     "Mean return minus SPY": "+0.14%"
+    },
+    {
+     "Group (test quarters)": "All other reports",
+     "Reports": "1,443",
+     "Beat by more than 5%": "42.9%",
+     "Mean window return": "+0.20%",
+     "Mean return minus SPY": "+0.15%"
+    }
+   ]
+  },
+  "claims": {
+   "columns": [
+    "Claim",
+    "Statement",
+    "Blind",
+    "Result"
+   ],
+   "rows": [
+    {
+     "Claim": "c1",
+     "Statement": "The submitted ratio features take one value per ticker across all quarters (a snapshot, not point in time)",
+     "Blind": "no",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c2",
+     "Statement": "XGBoost on point-in-time features reaches a test AUC of at least 0.60",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c3",
+     "Statement": "XGBoost beats the last-quarter-surprise baseline in test AUC",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c4",
+     "Statement": "With the grid chosen on training folds instead of test AUC, the submitted feature set scores below its reported 0.6336",
+     "Blind": "no",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c5",
+     "Statement": "The quarterly top 20 beat by more than 5% at a rate at least 5 points above the test base rate",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c6",
+     "Statement": "The quarterly top 20 have a higher mean announcement-window return than the other reports",
+     "Blind": "yes",
+     "Result": "fails"
+    }
+   ]
+  }
+ },
+ "prose": {
+  "n_claims": 6,
+  "n_hold": 5,
+  "top_feature": "surprise_lag1",
+  "lift_hit": 0.23296990299311837,
+  "xgb_minus_baseline": 0.04404946217383898,
+  "ratios_gain": -0.04218983466675319
+ },
+ "figures": {
+  "deciles": "figures/fig1_deciles.png",
+  "beeswarm": "figures/fig2_shap_beeswarm.png",
+  "dependence": "figures/fig3_shap_dependence.png",
+  "quarters": "figures/fig4_quarters.png",
+  "grid": "figures/fig5_grid.png"
+ }
+}

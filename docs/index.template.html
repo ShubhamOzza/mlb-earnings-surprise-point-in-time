@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a model tell which companies will beat earnings estimates?</title>
+<meta name="description" content="An earnings surprise model rebuilt with point-in-time features: XGBoost on past surprises, estimate changes and recent returns, a re-run of the submitted grid, and a quarterly top-20 strategy measured in stock returns.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Can a model tell which companies will beat earnings estimates, using only what was known beforehand?</h1>
+    <p class="lead">A course project rebuilt after submission: the original used today's company ratios for every past
+      quarter and picked its model on the test set. This version uses only point-in-time features on
+      {{results.data.n_reports:,}} reports and measures the strategy in stock returns.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/mlb-earnings-surprise-point-in-time">Code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/mlb-earnings-surprise-point-in-time/blob/main/notebooks/Earnings_Surprise_Point_in_Time.ipynb">The notebook</a>
+    </div>
+    <div class="meta">Shubham Oza &middot; Machine Learning for Business &middot; UT Dallas, Spring 2026, rebuilt after submission</div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#submitted">The submitted numbers</a><a href="#strategy">Strategy</a><a href="#claims">Claims</a><a href="#limits">Limits</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>Results at a glance</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">{{results.xgb.test_auc:.4f}}</div><div class="l">test AUC, point-in-time XGBoost</div>
+      <div class="s">last quarter's surprise alone: {{results.baseline.test_auc:.4f}}</div></div>
+    <div class="stat"><div class="n">{{results.strategy.top_hit:.0%}}</div><div class="l">beat rate of the quarterly top 20</div>
+      <div class="s">test base rate {{results.split.test.base_rate:.0%}}</div></div>
+    <div class="stat"><div class="n">{{results.strategy.top_ret:+.2%}}</div><div class="l">top 20's mean stock move around the report</div>
+      <div class="s">all other reports {{results.strategy.rest_ret:+.2%}}</div></div>
+    <div class="stat"><div class="n">{{results.prose.n_hold}} / {{results.prose.n_claims}}</div><div class="l">registered claims hold</div>
+      <div class="s">written before any model was fitted</div></div>
+  </div>
+  <div class="scroll">{{htmltable:models}}</div>
+  <figure><img src="figures/fig1_deciles.png" alt="Beat rate and mean stock reaction by score decile on the test period">
+    <figcaption>The beat rate climbs from {{results.deciles.1.hit:.0%}} to {{results.deciles.10.hit:.0%}} across score deciles; the stock reaction has no pattern.</figcaption></figure>
+  <figure><img src="figures/fig2_shap_beeswarm.png" alt="SHAP beeswarm of the ten most important features">
+    <figcaption>Last quarter's surprise leads, then the 63-day return.</figcaption></figure>
+</section>
+<section id="submitted">
+  <h2>The submitted numbers</h2>
+  <p class="sub">The submitted company ratios take one value per company across every quarter: a download-day snapshot.
+    Re-running the submitted code:</p>
+  <div class="scroll">{{htmltable:submitted}}</div>
+</section>
+<section id="strategy">
+  <h2>Strategy</h2>
+  <div class="scroll">{{htmltable:strategy}}</div>
+  <figure><img src="figures/fig4_quarters.png" alt="Mean stock reaction of the top 20 and the rest in each test quarter">
+    <figcaption>The top 20 beat more often in {{results.strategy.quarters_top_hit_higher}} of {{results.strategy.n_quarters}} quarters but moved more in only {{results.strategy.quarters_top_ret_higher}}.</figcaption></figure>
+</section>
+<section id="claims">
+  <h2>Claims registered before running anything</h2>
+  <div class="scroll">{{htmltable:claims}}</div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <div class="note">Survivorship: today's index members only. yfinance estimates have no documented vendor or timing.
+    One-session return window; option payoffs not tested. Added after pre-registration: the quarter-by-quarter
+    comparison and the beat rate by year.</div>
+</section>
+</main>
+<footer><div class="wrap">Shubham Oza &middot; <a href="https://shubhamozza.github.io/shubhamoza.github.io/">Portfolio</a> &middot;
+  Every number on this page is generated from reports/results.json.</div></footer>
+</body>
+</html>
